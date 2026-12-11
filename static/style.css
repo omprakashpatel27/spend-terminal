@@ -727,3 +727,7 @@ a.brand{text-decoration:none;color:inherit}
 .layout{padding-bottom:80px}
 @media (min-width:1241px){ .layout{padding-bottom:80px} }
 .profile{padding-bottom:84px}
+
+/* profile: the donut panel is as tall as the merchant ranking next to it; centre the donut in it */
+.pgrid.two > .panel{display:flex;flex-direction:column}
+.pgrid.two > .panel > .dist-wrap{flex:1;align-content:center}

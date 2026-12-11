@@ -140,7 +140,7 @@ const Charts = {
     opts = opts || {};
     this.draw(key, el, {
       chart: { type: "bar", height, background: "transparent", foreColor: t.muted, toolbar: { show: false },
-               animations: { enabled: true, speed: 500 } },
+               animations: { enabled: false } },
       series: [{ name: opts.name || "Spend", data: values }],
       colors: [color],
       fill: { type: "gradient", gradient: { shade: "dark", type: "vertical", shadeIntensity: 0.3, opacityFrom: 1, opacityTo: 0.55 } },
