@@ -108,6 +108,6 @@ python -m unittest discover -s tests -t .
 
 ## Author
 
-Built by Omprakash Patel ·
+Built (Prompted) by Omprakash Patel ·
 [LinkedIn](https://www.linkedin.com/in/omprakashpatel27) ·
 [GitHub](https://github.com/omprakashpatel27)
