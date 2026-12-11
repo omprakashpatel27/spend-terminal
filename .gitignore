@@ -1,0 +1,8 @@
+# Personal data, sessions and secrets: never commit
+data/
+__pycache__/
+*.pyc
+data-backup*/
+.DS_Store
+.venv/
+venv/
