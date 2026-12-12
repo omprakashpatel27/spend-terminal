@@ -9,7 +9,27 @@ order volume and day / week / month / year change.
 
 It runs **entirely on your own computer**. Your emails, receipts and password never leave it.
 
-> The screenshots below use made-up demo data, not real spending.
+## Getting started
+
+Requires Python 3.9+.
+
+```bash
+git clone https://github.com/omprakashpatel27/spend-terminal.git
+cd spend-terminal
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+The browser opens at <http://127.0.0.1:5075>. Use `python app.py --no-browser` to skip that.
+
+### Getting a Gmail app password
+
+1. Turn on **2-Step Verification** for your Google account.
+2. Open <https://myaccount.google.com/apppasswords>.
+3. Create one named "Spend Terminal" and paste the 16 letters into the login form.
+
+You can revoke it at any time from the same page.
 
 ## Screenshots
 
@@ -55,28 +75,6 @@ Spend Terminal is deliberately **not** offered as a hosted website. You run it o
 - **No running costs.** Nothing to host, scale or pay for, and nothing that can be shut down on you.
 
 If you want to self-host it anyway (for example on a home server), keep it behind a VPN or private network, serve it over HTTPS with `SPEND_SECURE_COOKIES=1`, set `SPEND_ALLOWED_EMAILS` and `SPEND_ALLOWED_HOSTS`, and keep the key out of the data folder with `SPEND_SECRET_KEY`.
-
-## Getting started
-
-Requires Python 3.9+.
-
-```bash
-git clone https://github.com/omprakashpatel27/spend-terminal.git
-cd spend-terminal
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
-```
-
-The browser opens at <http://127.0.0.1:5075>. Use `python app.py --no-browser` to skip that.
-
-### Getting a Gmail app password
-
-1. Turn on **2-Step Verification** for your Google account.
-2. Open <https://myaccount.google.com/apppasswords>.
-3. Create one named "Spend Terminal" and paste the 16 letters into the login form.
-
-You can revoke it at any time from the same page.
 
 ## Configuration
 
