@@ -22,6 +22,7 @@ python app.py
 ```
 
 The browser opens at <http://127.0.0.1:5075>. Use `python app.py --no-browser` to skip that.
+([why it isn't hosted](#why-it-runs-locally-and-isnt-deployed)).
 
 ### Getting a Gmail app password
 
@@ -70,7 +71,7 @@ Spend Terminal is deliberately **not** offered as a hosted website. You run it o
 
 - **Your inbox is the most sensitive data you have.** It holds bank alerts, password resets, OTPs and personal mail. A hosted version would have to store every user's Gmail access on a server, making that server a single, very attractive target. Running locally means your access never leaves your computer.
 - **An app password unlocks the whole mailbox.** Google app passwords aren't limited to receipts; they give full IMAP access. Handing one to someone else's server means trusting them completely. Locally, only you hold it.
-- **Google's rules for hosted apps.** A public web app that reads Gmail must use OAuth with Google's *restricted* Gmail scopes, which require app verification and a yearly third-party security assessment (CASA). That is meant for companies, not a personal open-source project.
+- **Google's rules for hosted apps.** A public web app that reads Gmail must use OAuth with Google's *restricted* Gmail scopes, which require app verification and a yearly third-party security assessment (CASA). 
 - **No one else to trust.** No operator, no cloud database and no analytics: nobody but you can see your spending, by design.
 - **No running costs.** Nothing to host, scale or pay for, and nothing that can be shut down on you.
 
@@ -113,7 +114,7 @@ python -m unittest discover -s tests -t .
 
 ## Disclaimer
 
-- **Personal, educational project.** Provided "as is", without warranty of any kind. Use it at your own risk.
+- **Personal project.** Provided "as is", without warranty of any kind. Use it at your own risk.
 - **Not affiliated** with Google, Gmail, Swiggy, Zomato, Amazon, Flipkart, Uber, IndiGo or any other company or merchant named here. All trademarks belong to their owners.
 - **Amounts may be wrong or missing.** Receipts are parsed from email text and PDFs whose formats change without notice; some orders, refunds or cancellations may be missed or counted incorrectly. Check important figures against your bank or the merchant.
 - **Not financial advice.** The charts and insights are for personal awareness only.
