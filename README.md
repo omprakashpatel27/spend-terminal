@@ -44,6 +44,18 @@ monthly spend by segment, habits by year / weekday / hour, biggest purchases and
 - **Read-only Gmail access** over IMAP with TLS certificate and hostname verification. Nothing is ever changed or deleted in your mailbox.
 - **App password encrypted at rest** (Fernet). Login sessions are stored only as SHA-256 hashes.
 
+## Why it runs locally (and isn't deployed)
+
+Spend Terminal is deliberately **not** offered as a hosted website. You run it on your own machine, and that is a design decision, not a missing feature:
+
+- **Your inbox is the most sensitive data you have.** It holds bank alerts, password resets, OTPs and personal mail. A hosted version would have to store every user's Gmail access on a server, making that server a single, very attractive target. Running locally means your access never leaves your computer.
+- **An app password unlocks the whole mailbox.** Google app passwords aren't limited to receipts; they give full IMAP access. Handing one to someone else's server means trusting them completely. Locally, only you hold it.
+- **Google's rules for hosted apps.** A public web app that reads Gmail must use OAuth with Google's *restricted* Gmail scopes, which require app verification and a yearly third-party security assessment (CASA). That is meant for companies, not a personal open-source project.
+- **No one else to trust.** No operator, no cloud database and no analytics: nobody but you can see your spending, by design.
+- **No running costs.** Nothing to host, scale or pay for, and nothing that can be shut down on you.
+
+If you want to self-host it anyway (for example on a home server), keep it behind a VPN or private network, serve it over HTTPS with `SPEND_SECURE_COOKIES=1`, set `SPEND_ALLOWED_EMAILS` and `SPEND_ALLOWED_HOSTS`, and keep the key out of the data folder with `SPEND_SECRET_KEY`.
+
 ## Getting started
 
 Requires Python 3.9+.
@@ -101,8 +113,26 @@ tests/              unit tests
 python -m unittest discover -s tests -t .
 ```
 
+## Disclaimer
+
+- **Personal, educational project.** Provided "as is", without warranty of any kind. Use it at your own risk.
+- **Not affiliated** with Google, Gmail, Swiggy, Zomato, Amazon, Flipkart, Uber, IndiGo or any other company or merchant named here. All trademarks belong to their owners.
+- **Amounts may be wrong or missing.** Receipts are parsed from email text and PDFs whose formats change without notice; some orders, refunds or cancellations may be missed or counted incorrectly. Check important figures against your bank or the merchant.
+- **Not financial advice.** The charts and insights are for personal awareness only.
+- **Your responsibility.** You choose which Gmail account to connect and you keep the app password and the `data/` folder safe. Revoke the app password at <https://myaccount.google.com/apppasswords> whenever you stop using the app.
+- **Read-only by design.** The app opens mail folders in read-only mode and never sends, changes or deletes mail, but remember the app password itself is not limited, so treat it like a password.
+
 ## Author
 
 Built (Prompted) by Omprakash Patel ·
 [LinkedIn](https://www.linkedin.com/in/omprakashpatel27) ·
 [GitHub](https://github.com/omprakashpatel27)
+
+## Contributors
+
+| | Contributor | Role |
+|---|---|---|
+| 👤 | [Omprakash Patel](https://github.com/omprakashpatel27) | Product idea, direction, testing and prompts |
+| 🤖 | [Claude](https://www.anthropic.com/claude) by Anthropic (via [Claude Code](https://claude.com/claude-code)) | AI pair programmer: architecture, code, tests, UI and security review |
+
+Commits written with Claude carry a `Co-Authored-By: Claude` trailer, so GitHub shows Claude as a co-author on them.
