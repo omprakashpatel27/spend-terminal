@@ -133,5 +133,3 @@ Built (Prompted) by Omprakash Patel ·
 |---|---|---|
 | 👤 | [Omprakash Patel](https://github.com/omprakashpatel27) | Product idea, direction, testing and prompts |
 | 🤖 | [Claude](https://www.anthropic.com/claude) by Anthropic (via [Claude Code](https://claude.com/claude-code)) | AI pair programmer: architecture, code, tests, UI and security review |
-
-Commits written with Claude carry a `Co-Authored-By: Claude` trailer, so GitHub shows Claude as a co-author on them.
