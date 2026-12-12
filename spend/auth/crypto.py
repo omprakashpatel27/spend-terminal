@@ -23,7 +23,7 @@ class CipherError(ValueError):
 
 
 class FernetCipher(SecretCipher):
-    """AES-128-CBC + HMAC-SHA256 (Fernet) with a key kept outside the CSV files."""
+    """AES-128-CBC + HMAC-SHA256 (Fernet) with a key kept outside the database."""
 
     def __init__(self, key: bytes):
         self._fernet = Fernet(key)

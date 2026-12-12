@@ -6,13 +6,7 @@
 <meta name="color-scheme" content="dark light">
 <title>Profile · Spend Terminal</title>
 <link rel="icon" href="data:,">
-<script>
-try{
-  var t=localStorage.getItem("spend-theme");
-  if(!t) t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
-  document.documentElement.dataset.theme=t;
-}catch(e){document.documentElement.dataset.theme="dark";}
-</script>
+<script src="/static/theme-init.js"></script>
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body class="profile-body">

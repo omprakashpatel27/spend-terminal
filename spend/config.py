@@ -27,6 +27,8 @@ class Settings:
     port: int = 5075
     secure_cookies: bool = False             # True when served over HTTPS
     allowed_emails: FrozenSet[str] = field(default_factory=frozenset)   # empty = anyone
+    # Host names the server answers to (DNS-rebinding guard); empty = any.
+    allowed_hosts: FrozenSet[str] = frozenset({"127.0.0.1", "localhost", "::1"})
 
     def workspace_dir(self, user_id: str) -> str:
         """Where one user's transactions and crawl progress live."""
@@ -54,4 +56,6 @@ class Settings:
             port=int(os.environ.get("SPEND_PORT", "5075")),
             secure_cookies=os.environ.get("SPEND_SECURE_COOKIES") == "1",
             allowed_emails=frozenset(e.strip().lower() for e in allowed.split(",") if e.strip()),
+            allowed_hosts=frozenset({"127.0.0.1", "localhost", "::1"} | {
+                h.strip().lower() for h in os.environ.get("SPEND_ALLOWED_HOSTS", "").split(",") if h.strip()}),
         )

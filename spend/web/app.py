@@ -19,6 +19,11 @@ from spend.container import AppContainer
 SESSION_COOKIE = "spend_session"
 MIN_DAYS, MAX_DAYS, DEFAULT_DAYS = 7, 36500, 365
 
+# Scripts only from this server (no inline JS); inline style attributes are used by the charts.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; "
+       "form-action 'self'; frame-ancestors 'none'")
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 
@@ -32,9 +37,19 @@ def create_app(container: AppContainer) -> Flask:
 
     # ---------------------------------------------------------- request guards
     @app.before_request
+    def known_host() -> Optional[Response]:
+        """Blocks DNS-rebinding: a hostile site pointing its own domain at 127.0.0.1."""
+        if settings.allowed_hosts and (request.host or "").rsplit(":", 1)[0].strip("[]").lower() \
+                not in settings.allowed_hosts:
+            return jsonify({"error": "Unknown host."}), 400
+        return None
+
+    @app.before_request
     def same_origin_posts() -> Optional[Response]:
         """CSRF defence for state-changing requests, on top of SameSite cookies."""
         if request.method == "POST":
+            if request.headers.get("Sec-Fetch-Site") == "cross-site":
+                return jsonify({"error": "Cross-site request refused."}), 403
             origin = request.headers.get("Origin")
             if origin and origin.rstrip("/") != request.host_url.rstrip("/"):
                 return jsonify({"error": "Cross-site request refused."}), 403
@@ -49,6 +64,7 @@ def create_app(container: AppContainer) -> Flask:
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "same-origin")
+        response.headers.setdefault("Content-Security-Policy", CSP)
         if request.path.startswith(("/api/", "/auth/")):
             response.headers["Cache-Control"] = "no-store"
         return response

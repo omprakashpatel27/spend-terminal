@@ -4,12 +4,24 @@ from __future__ import annotations
 
 import imaplib
 import socket
+import ssl
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Optional
 
 GMAIL_IMAP_HOST = "imap.gmail.com"
 GMAIL_IMAP_PORT = 993
+
+
+def open_imap(host: str, port: int, timeout: int) -> imaplib.IMAP4_SSL:
+    """TLS connection that checks the server certificate and hostname.
+
+    Python's imaplib skips certificate checks unless given a context, which
+    would let anyone on the network pose as Gmail and capture the app password.
+    """
+    context = ssl.create_default_context()
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    return imaplib.IMAP4_SSL(host, port, ssl_context=context, timeout=timeout)
 
 
 @dataclass(frozen=True)
@@ -52,7 +64,7 @@ class ImapCredentialVerifier(CredentialVerifier):
 
     def verify(self, credentials: ImapCredentials) -> None:
         try:
-            conn = imaplib.IMAP4_SSL(credentials.host, credentials.port, timeout=self._timeout)
+            conn = open_imap(credentials.host, credentials.port, self._timeout)
         except (OSError, socket.timeout) as exc:
             raise MailServerUnavailableError(f"Could not reach {credentials.host}") from exc
         try:

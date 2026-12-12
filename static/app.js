@@ -148,7 +148,7 @@ function renderWatch() {
     const c = state.data.categories[name];
     const label = name;
     const ch = granChange(c);
-    return `<div class="wrow ${name === state.selected ? "active" : ""}" data-cat="${name}">
+    return `<div class="wrow ${name === state.selected ? "active" : ""}" data-cat="${esc(name)}">
       <div class="wleft">
         <div class="wtop"><span class="wsym" style="color:${catColor(c.color)}">${c.symbol}</span></div>
         <div class="wname">${esc(label)}</div>

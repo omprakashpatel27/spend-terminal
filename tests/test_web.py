@@ -111,6 +111,14 @@ class WebAppTest(unittest.TestCase):
         self.assertEqual(profile["analytics"]["top_merchants"][0]["name"], "Flipkart")
         self.assertEqual(friend.get("/api/profile").get_json()["analytics"]["kpis"]["orders"], 0)
 
+    def test_security_headers_and_rebinding_guard(self):
+        resp = self.client.get("/")
+        self.assertIn("script-src 'self'", resp.headers["Content-Security-Policy"])
+        self.assertNotIn("<script>", resp.get_data(as_text=True))   # no inline scripts for CSP
+        self.assertEqual(self.client.get("/", headers={"Host": "evil.example:5075"}).status_code, 400)
+        self.assertEqual(self.client.get("/", headers={"Host": "127.0.0.1:5075"}).status_code, 200)
+        self.assertEqual(self.client.post("/api/refresh", headers={"Sec-Fetch-Site": "cross-site"}).status_code, 403)
+
     def test_profile_page_and_api(self):
         self.assertEqual(self.client.get("/profile").status_code, 200)
         self.assertEqual(self.client.get("/api/profile").status_code, 401)

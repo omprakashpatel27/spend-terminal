@@ -12,11 +12,18 @@ class PdfTextExtractor(ABC):
         ...
 
 
+MAX_PDF_BYTES = 5 * 1024 * 1024   # receipts are small; anything bigger is skipped
+MAX_PDF_PAGES = 20                # a hostile attachment can't make us parse thousands of pages
+
+
 class PypdfTextExtractor(PdfTextExtractor):
     """Uses pypdf (or PyPDF2), falling back to pdfminer when no text comes out.
-    Returns "" when no PDF library is installed or the file cannot be read."""
+    Returns "" when no PDF library is installed, the file cannot be read, or it
+    is larger than a receipt could plausibly be."""
 
     def extract(self, data: bytes) -> str:
+        if not data or len(data) > MAX_PDF_BYTES:
+            return ""
         text = self._with_pypdf(data)
         if not text.strip():
             text = self._with_pdfminer(data)
@@ -38,7 +45,8 @@ class PypdfTextExtractor(PdfTextExtractor):
                     reader.decrypt("")
                 except Exception:
                     pass
-            return "\n".join((page.extract_text() or "") for page in reader.pages)
+            pages = reader.pages[:MAX_PDF_PAGES]
+            return "\n".join((page.extract_text() or "") for page in pages)
         except Exception:
             return ""
 
@@ -46,7 +54,7 @@ class PypdfTextExtractor(PdfTextExtractor):
     def _with_pdfminer(data: bytes) -> str:
         try:
             from pdfminer.high_level import extract_text
-            return extract_text(io.BytesIO(data)) or ""
+            return extract_text(io.BytesIO(data), maxpages=MAX_PDF_PAGES) or ""
         except Exception:
             return ""
 

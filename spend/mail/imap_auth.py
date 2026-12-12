@@ -6,7 +6,7 @@ import imaplib
 from abc import ABC, abstractmethod
 from typing import Tuple
 
-from spend.mail.credentials import CredentialsProvider
+from spend.mail.credentials import CredentialsProvider, open_imap
 
 
 class ImapLoginError(RuntimeError):
@@ -27,7 +27,7 @@ class AppPasswordAuthenticator(ImapAuthenticator):
         creds = self._credentials.get()
         if creds is None:
             raise ImapLoginError("No Gmail login saved for this account; log in again.")
-        conn = imaplib.IMAP4_SSL(creds.host, creds.port, timeout=timeout)
+        conn = open_imap(creds.host, creds.port, timeout)
         try:
             conn.login(creds.address, creds.password)
         except imaplib.IMAP4.error as exc:

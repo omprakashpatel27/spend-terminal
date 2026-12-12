@@ -41,10 +41,11 @@ monthly spend by segment, habits by year / weekday / hour, biggest purchases and
 ## Privacy and security
 
 - **Local-first**: a small web server on `127.0.0.1`; nothing is sent anywhere except Gmail itself.
-- **Read-only Gmail access** over IMAP. Nothing is ever changed or deleted in your mailbox.
+- **Read-only Gmail access** over IMAP with TLS certificate and hostname verification. Nothing is ever changed or deleted in your mailbox.
 - **App password encrypted at rest** (Fernet). Login sessions are stored only as SHA-256 hashes.
 - **Private files**: data folders are `0700`, databases and the key are `0600`.
-- **Hardened web app**: HttpOnly + SameSite session cookie, same-origin check on every POST, login throttling, `nosniff` / `DENY` framing / same-origin referrer headers.
+- **Hardened web app**: HttpOnly + SameSite session cookie, same-origin check on every POST, login throttling, a strict Content-Security-Policy (no inline scripts), a DNS-rebinding host check, and `nosniff` / `DENY` framing / same-origin referrer headers.
+- **Bounded PDF parsing**: attachments over 5 MB or past 20 pages are not parsed.
 - All data lives in `data/` (git-ignored): one SQLite database per user, plus `app.db` for accounts.
 
 For stronger protection, keep the encryption key out of the data folder by setting
@@ -83,6 +84,7 @@ You can revoke it at any time from the same page.
 | `SPEND_ALLOWED_EMAILS` | (anyone) | Comma-separated Gmail addresses allowed to log in |
 | `SPEND_SECRET_KEY` | (key file) | Fernet key for encrypting app passwords |
 | `SPEND_SECURE_COOKIES` | `0` | Set `1` when serving over HTTPS |
+| `SPEND_ALLOWED_HOSTS` | (localhost only) | Extra host names the server may be reached by |
 
 ## Project layout
 
